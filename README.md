@@ -1,17 +1,17 @@
-# SmartToolsHub update — Terms & Conditions
+# SmartToolsHub update — Disclaimer page
 
 Upload these files directly into the ROOT of your GitHub repository (`ranasalman3214/smarttoolshub`), in the same location as `index.html`.
 
-Files included:
-- `terms.html` (new Terms & Conditions page)
-- `index.html` (footer updated with Terms link)
-- `contact.html` (footer updated with Terms link)
-- `privacy-policy.html` (footer updated with Terms link)
-- `README.md`
+Included files:
+- `disclaimer.html` — new Disclaimer page
+- `index.html` — footer updated with Disclaimer link
+- `contact.html` — footer updated with Disclaimer link
+- `privacy-policy.html` — footer updated with Disclaimer link
+- `terms.html` — footer updated with Disclaimer link
 
-Do not upload the enclosing folder. Extract this ZIP first, then upload the files themselves to the repository root. Keep `about.html` and all existing assets. Commit the changes to the branch used by GitHub Pages (currently expected to be `main`).
+Extract this ZIP and upload the files themselves, not the enclosing folder. Keep `about.html` and all existing assets. Commit changes to the branch used by GitHub Pages (normally `main`).
 
 After deployment, the page URL should be:
-https://ranasalman3214.github.io/smarttoolshub/terms.html
+https://ranasalman3214.github.io/smarttoolshub/disclaimer.html
 
-The terms are a general starting point, not legal advice. Review them for your circumstances and applicable law.
+This is a general information disclaimer, not legal advice. Review it against the actual website features, third-party services, advertising and applicable laws.
