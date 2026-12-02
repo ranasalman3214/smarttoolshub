@@ -124,7 +124,19 @@ function toolMarkup(id){
     case 'word': return `${textArea}<div class="actions"><button class="btn" data-action="count">Count text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out">Your statistics will appear here.</div>`;
     case 'case': return `${textArea}<div class="actions"><button class="btn" data-action="upper">UPPERCASE</button><button class="btn" data-action="lower">lowercase</button><button class="btn" data-action="titlecase">Title Case</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
     case 'remove': return `${textArea}<div class="actions"><button class="btn" data-action="clean">Clean spaces</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
-    case 'percent': return `<label for="a">Percentage (%)</label><input id="a" type="number" placeholder="e.g. 20"><label for="b">Number</label><input id="b" type="number" placeholder="e.g. 150"><button class="btn" data-action="percent">Calculate</button><div class="result" id="out"></div><p class="note">Calculates what percentage A is of number B.</p>`;
+    case 'percent': return `
+<label for="percentMode">Calculation type</label>
+<select id="percentMode">
+<option value="of">Find percentage of a number</option>
+<option value="share">Find what percentage one number is of another</option>
+<option value="change">Calculate percentage change</option>
+</select>
+<label for="a">First number</label>
+<input id="a" type="number" step="any" placeholder="Enter first number">
+<label for="b">Second number</label>
+<input id="b" type="number" step="any" placeholder="Enter second number">
+<button class="btn" data-action="percent">Calculate</button>
+<div class="result" id="out">Your result will appear here.</div>`;
     case 'age': return `<label for="dob">Date of birth</label><input id="dob" type="date"><button class="btn" data-action="age">Calculate age</button><div class="result" id="out"></div>`;
     case 'bmi': return `<label for="weight">Weight (kg)</label><input id="weight" type="number" min="1" placeholder="e.g. 70"><label for="height">Height (cm)</label><input id="height" type="number" min="1" placeholder="e.g. 175"><button class="btn" data-action="bmi">Calculate BMI</button><div class="result" id="out"></div><p class="note">BMI is a screening estimate, not a medical diagnosis.</p>`;
     case 'password': return `<label for="plen">Password length (8–64)</label><input id="plen" type="number" min="8" max="64" value="16"><label><input id="symbols" type="checkbox" checked style="width:auto"> Include symbols</label><button class="btn" data-action="password">Generate password</button><div class="result" id="out"></div><button class="btn secondary" data-action="copy">Copy password</button>`;
@@ -139,7 +151,46 @@ function countWords(){const s=val('txt').trim(), words=s?s.split(/\s+/).length:0
 function convertCase(type){let s=val('txt');if(type==='upper')s=s.toUpperCase();if(type==='lower')s=s.toLowerCase();if(type==='title')s=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());output(s);}
 async function copyText(){const s=byId('out')?.textContent||'';try{await navigator.clipboard.writeText(s);output(s+'\n\nCopied to clipboard.');}catch(e){output(s+'\n\nClipboard access is unavailable in this browser.');}}
 function calcAge(){if(!val('dob')){output('Please enter your date of birth.');return;}const d=new Date(val('dob')+'T00:00:00'),now=new Date();if(Number.isNaN(d.getTime())||d>now){output('Please enter a valid date in the past.');return;}let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}if(m<0){y--;m+=12;}output(`Age: ${y} years, ${m} months and ${day} days`);}
-function calcBMI(){const w=Number(val('weight')),h=Number(val('height'))/100;if(w<=0||h<=0){output('Enter a valid weight and height.');return;}const v=w/(h*h);output(`BMI: ${v.toFixed(1)}\n${v<18.5?'Below the standard adult range':v<25?'Within the standard adult range':v<30?'Above the standard adult range':'High BMI range'}\nAdult BMI categories are broad screening guidance only.`);}
+
+function calcPercentage(){
+  const mode = val('percentMode');
+  const firstText = val('a').trim();
+  const secondText = val('b').trim();
+
+  if(firstText === '' || secondText === ''){
+    output('Please enter both numbers.');
+    return;
+  }
+
+  const a = Number(firstText);
+  const b = Number(secondText);
+
+  if(!Number.isFinite(a) || !Number.isFinite(b)){
+    output('Please enter valid numbers.');
+    return;
+  }
+
+  if(mode === 'of'){
+    output(`${a}% of ${b} = ${(a*b/100).toLocaleString(undefined,{maximumFractionDigits:6})}`);
+  }
+  else if(mode === 'share'){
+    if(b === 0){
+      output('The second number cannot be zero.');
+      return;
+    }
+    output(`${a} is ${((a/b)*100).toLocaleString(undefined,{maximumFractionDigits:6})}% of ${b}`);
+  }
+  else if(mode === 'change'){
+    if(a === 0){
+      output('Percentage change cannot be calculated when the starting value is zero.');
+      return;
+    }
+    const change = ((b-a)/Math.abs(a))*100;
+    const direction = change > 0 ? 'increase' : change < 0 ? 'decrease' : 'no change';
+    output(`Percentage change: ${Math.abs(change).toLocaleString(undefined,{maximumFractionDigits:6})}% ${direction}`);
+  }
+}
+
 function makePassword(){const n=Math.max(8,Math.min(64,Number(val('plen'))||16)),symbols=byId('symbols').checked,chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+(symbols?'!@#$%^&*()-_=+[]{}?':'');const a=new Uint32Array(n);crypto.getRandomValues(a);output(Array.from(a,x=>chars[x%chars.length]).join(''));}
 function formatJSON(){try{output(JSON.stringify(JSON.parse(val('txt')),null,2));}catch(e){output('Invalid JSON: '+e.message);}}
 function processImage(mode){const file=byId('file').files[0];if(!file){output('Please select an image first.');return;}const reader=new FileReader();reader.onerror=()=>output('Could not read this image.');reader.onload=()=>{const img=new Image();img.onerror=()=>output('This image could not be opened.');img.onload=()=>{let w=Number(val('iw'))||img.width;if(mode==='resize'&&!val('iw'))w=img.width;w=Math.max(1,Math.min(10000,w));const h=Math.max(1,Math.round(img.height*(w/img.width)));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);const quality=Math.max(.1,Math.min(1,Number(val('quality'))||.8));canvas.toBlob(blob=>{if(!blob){output('Could not process this image.');return;}const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='smarttoolshub-image.jpg';link.textContent='Download processed image';const el=byId('out');el.textContent=`Original: ${(file.size/1024).toFixed(1)} KB\nNew: ${(blob.size/1024).toFixed(1)} KB\nDimensions: ${w} × ${h}\n`;el.append(document.createElement('br'),link);},'image/jpeg',quality);};img.src=reader.result;};reader.readAsDataURL(file);}
@@ -152,7 +203,7 @@ function runToolAction(action,button){
   case 'upper':convertCase('upper');break;case 'lower':convertCase('lower');break;case 'titlecase':convertCase('title');break;
   case 'copy':copyText();break;
   case 'clean':byId('txt').value=val('txt').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim();output(val('txt'));break;
-  case 'percent':{const a=Number(val('a')),b=Number(val('b'));if(!val('a')||!val('b'))output('Enter both numbers.');else output(`${(a*b/100).toLocaleString()} (${a}% of ${b})`);break;}
+  case 'percent':calcPercentage();break;
   case 'age':calcAge();break;case 'bmi':calcBMI();break;case 'password':makePassword();break;case 'json':formatJSON();break;
   case 'image':processImage(button.dataset.mode);break;case 'meta':makeMeta();break;case 'bio':makeBio();break;
  }
