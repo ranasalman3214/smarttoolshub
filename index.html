@@ -3,12 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="SmartToolsHub — free online tools for text, calculations, images, SEO and everyday productivity.">
+<meta name="description" content="Use free online tools from SmartToolsHub for word counting, text formatting, calculations, password generation, JSON, image compression and SEO writing.">
 <meta name="theme-color" content="#101a35">
-<title>SmartToolsHub — Free Online Tools</title>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ranasalman3214.github.io/smarttoolshub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolsHub">
+<meta property="og:title" content="Free Online Tools for Text, Images & Calculations | SmartToolsHub">
+<meta property="og:description" content="Free browser-based tools for writing, text, calculations, images, SEO and everyday productivity.">
+<meta property="og:url" content="https://ranasalman3214.github.io/smarttoolshub/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Tools | SmartToolsHub">
+<meta name="twitter:description" content="Free browser-based tools for text, calculations, images, SEO and productivity.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SmartToolsHub",
+  "url": "https://ranasalman3214.github.io/smarttoolshub/",
+  "description": "Free browser-based tools for text, calculations, images, SEO and everyday productivity."
+}
+</script>
+<title>Free Online Tools for Text, Images & Calculations | SmartToolsHub</title>
 <style>
 :root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--card:#fff;--line:#e5eaf3;--brand:#5b5ce2;--brand2:#16a6a1;--shadow:0 12px 35px #1725540d}
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:12px;top:12px;z-index:1000;background:#fff;color:#15213b;padding:10px 14px;border-radius:8px}body{margin:0;font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
 header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px max(22px,calc((100% - 1160px)/2));}
 nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-weight:850;font-size:21px;letter-spacing:-.6px}.logo span{color:#7ee2d4}
 nav a{color:#dce5ff;text-decoration:none;margin-left:20px;font-size:14px}
@@ -28,24 +47,35 @@ footer{background:#101a35;color:#c8d2e8;padding:35px 22px;text-align:center}foot
 </style>
 </head>
 <body>
+<a class="skip-link" href="#tools">Skip to tools</a>
 <header>
 <nav><div class="logo">SmartTools<span>Hub</span></div><div><a href="#tools">All tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav>
 <div class="hero">
 <div class="eyebrow">Simple tools. Smarter work.</div>
 <h1>Everyday tools, all in one place.</h1>
 <p>Free, fast and easy-to-use online tools for your text, calculations, images and productivity — right in your browser.</p>
-<div class="search"><input id="search" placeholder="Search a tool… e.g. word counter" aria-label="Search tools"><button onclick="filterTools()">Search</button></div>
+<div class="search" role="search"><input id="search" type="search" placeholder="Search a tool… e.g. word counter" aria-label="Search tools"><button type="button" onclick="filterTools()">Search</button></div>
 </div>
 </header>
 <main>
 <div class="stats"><div class="stat"><b>Free</b><small>No subscription required</small></div><div class="stat"><b>Browser-based</b><small>Files stay on your device for supported tools</small></div><div class="stat"><b>Mobile-ready</b><small>Works on phones and desktops</small></div></div>
-<section id="tools">
-<div class="section-head"><div><h2>Explore free tools</h2><p>Choose a tool to get started.</p></div></div>
-<div class="filters" id="filters"></div>
-<div class="grid" id="grid"></div><div class="empty" id="empty">No tools found. Try another search.</div>
+<section id="tools" aria-labelledby="tools-heading">
+<div class="section-head"><div><h2 id="tools-heading">Explore free online tools</h2><p>Choose a tool to get started. Search by name or browse a category.</p></div></div>
+<div class="filters" id="filters" aria-label="Filter tools by category"></div>
+<div class="grid" id="grid" aria-live="polite"></div><div class="empty" id="empty">No tools found. Try another search.</div>
+<noscript><p>JavaScript is required to use the interactive tools and search filters on this page. SmartToolsHub currently includes a word counter, case converter, extra-space remover, percentage calculator, age calculator, BMI calculator, password generator, JSON formatter, image compressor, image resizer, meta description generator and bio generator.</p></noscript>
 </section>
 <section class="panel" id="panel" aria-live="polite"><div class="panel-head"><h2 id="panelTitle">Tool</h2><button class="close" onclick="closeTool()">✕ Close</button></div><div class="tool-ui" id="toolUI"></div></section>
-<section id="about" style="margin-top:45px"><div class="section-head"><div><h2>Useful tools, without the hassle</h2><p>SmartToolsHub is designed to make everyday digital tasks quicker and simpler.</p></div></div></section>
+<section id="about" style="margin-top:45px" aria-labelledby="about-heading">
+<div class="section-head"><div><h2 id="about-heading">Free tools for everyday digital tasks</h2><p>SmartToolsHub brings practical browser-based utilities together in one simple place.</p></div></div>
+<div class="tool" style="margin-top:0">
+<h3>Text and writing tools</h3><p>Count words and characters, change text case, remove repeated spaces, and draft short bios or meta descriptions for your content.</p>
+<h3>Calculators and productivity tools</h3><p>Use percentage, age and BMI calculators for general estimates, or generate a password and format JSON data for common everyday tasks.</p>
+<h3>Image and SEO utilities</h3><p>Resize or compress images in your browser and create a starting draft for a page meta description. Always review generated text and tool results before using them.</p>
+<h3>Browser-based processing</h3><p>Where a tool is designed for local browser processing, its main task is performed on your device. Avoid entering confidential information, and check each tool's instructions before use.</p>
+<p>For questions, feedback or suggestions, visit our <a href="contact.html">Contact Us</a> page. You can also read our <a href="privacy-policy.html">Privacy Policy</a>, <a href="terms.html">Terms &amp; Conditions</a> and <a href="disclaimer.html">Disclaimer</a>.</p>
+</div>
+</section>
 </main>
 <footer><b>SmartToolsHub</b><p>Free online tools for everyday work.</p><p><a href="about.html">About</a> · <a href="contact.html">Contact Us</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="disclaimer.html">Disclaimer</a></p><small>© <span id="year"></span> SmartToolsHub.</small></footer>
 <script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ranasalman3214.github.io/smarttoolshub/sitemap.xml
