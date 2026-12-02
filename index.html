@@ -79,54 +79,94 @@ footer{background:#101a35;color:#c8d2e8;padding:35px 22px;text-align:center}foot
 </main>
 <footer><b>SmartToolsHub</b><p>Free online tools for everyday work.</p><p><a href="about.html">About</a> · <a href="contact.html">Contact Us</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="disclaimer.html">Disclaimer</a></p><small>© <span id="year"></span> SmartToolsHub.</small></footer>
 <script>
-const tools=[
-{id:'word',name:'Word Counter',cat:'Text',icon:'📝',desc:'Count words, characters, sentences and paragraphs.'},
-{id:'case',name:'Case Converter',cat:'Text',icon:'🔠',desc:'Convert text to uppercase, lowercase and title case.'},
-{id:'remove',name:'Remove Extra Spaces',cat:'Text',icon:'🧹',desc:'Clean repeated spaces and tidy up copied text.'},
-{id:'percent',name:'Percentage Calculator',cat:'Calculators',icon:'％',desc:'Calculate percentages and percentage changes.'},
-{id:'age',name:'Age Calculator',cat:'Calculators',icon:'🎂',desc:'Calculate age in years, months and days.'},
-{id:'bmi',name:'BMI Calculator',cat:'Calculators',icon:'⚖️',desc:'Estimate body mass index from height and weight.'},
-{id:'password',name:'Password Generator',cat:'Security',icon:'🔐',desc:'Generate a random password in your browser.'},
-{id:'json',name:'JSON Formatter',cat:'Developer',icon:'{ }',desc:'Format and validate JSON data.'},
-{id:'image',name:'Image Compressor',cat:'Image',icon:'🖼️',desc:'Compress an image locally and download the result.'},
-{id:'resize',name:'Image Resizer',cat:'Image',icon:'↔️',desc:'Resize an image to custom dimensions.'},
-{id:'meta',name:'Meta Description Generator',cat:'SEO',icon:'🔎',desc:'Draft a search-friendly meta description.'},
-{id:'bio',name:'Bio Generator',cat:'AI & Writing',icon:'✨',desc:'Create a short profile bio from your details.'}
+const tools = [
+  {id:'word',name:'Word Counter',cat:'Text',icon:'📝',desc:'Count words, characters, sentences and paragraphs.'},
+  {id:'case',name:'Case Converter',cat:'Text',icon:'🔠',desc:'Convert text to uppercase, lowercase and title case.'},
+  {id:'remove',name:'Remove Extra Spaces',cat:'Text',icon:'🧹',desc:'Clean repeated spaces and tidy up copied text.'},
+  {id:'percent',name:'Percentage Calculator',cat:'Calculators',icon:'％',desc:'Calculate percentages and percentage changes.'},
+  {id:'age',name:'Age Calculator',cat:'Calculators',icon:'🎂',desc:'Calculate age in years, months and days.'},
+  {id:'bmi',name:'BMI Calculator',cat:'Calculators',icon:'⚖️',desc:'Estimate body mass index from height and weight.'},
+  {id:'password',name:'Password Generator',cat:'Security',icon:'🔐',desc:'Generate a random password in your browser.'},
+  {id:'json',name:'JSON Formatter',cat:'Developer',icon:'{ }',desc:'Format and validate JSON data.'},
+  {id:'image',name:'Image Compressor',cat:'Image',icon:'🖼️',desc:'Compress an image locally and download the result.'},
+  {id:'resize',name:'Image Resizer',cat:'Image',icon:'↔️',desc:'Resize an image to custom dimensions.'},
+  {id:'meta',name:'Meta Description Generator',cat:'SEO',icon:'🔎',desc:'Draft a search-friendly meta description.'},
+  {id:'bio',name:'Bio Generator',cat:'AI & Writing',icon:'✨',desc:'Create a short profile bio from your details.'}
 ];
-let active='All';
-const cats=['All',...new Set(tools.map(t=>t.cat))];
-function renderFilters(){document.getElementById('filters').innerHTML=cats.map(c=>`<button class="filter ${active===c?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
-function render(){let q=document.getElementById('search').value.toLowerCase();let arr=tools.filter(t=>(active==='All'||t.cat===active)&&(t.name+' '+t.desc+' '+t.cat).toLowerCase().includes(q));document.getElementById('grid').innerHTML=arr.map(t=>`<article class="tool"><div class="tool-icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><button onclick="openTool('${t.id}')">Open tool →</button></article>`).join('');document.getElementById('empty').style.display=arr.length?'none':'block'}
-function setCat(c){active=c;renderFilters();render()}
-function filterTools(){active='All';renderFilters();render()}
-document.getElementById('search').addEventListener('input',render);renderFilters();render();document.getElementById('year').textContent=new Date().getFullYear();
-function closeTool(){document.getElementById('panel').classList.remove('open')}
-function openTool(id){let t=tools.find(x=>x.id===id);document.getElementById('panelTitle').textContent=t.name;let ui=document.getElementById('toolUI');ui.innerHTML=toolMarkup(id);document.getElementById('panel').classList.add('open');document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'})}
+let activeCategory = 'All';
+const categories = ['All', ...new Set(tools.map(t => t.cat))];
+const byId = id => document.getElementById(id);
+const val = id => byId(id)?.value ?? '';
+const output = message => { const el=byId('out'); if(el) el.textContent=message; };
+function renderFilters(){
+  const host=byId('filters');
+  host.innerHTML=categories.map(c=>`<button type="button" class="filter ${activeCategory===c?'active':''}" data-category="${c}">${c}</button>`).join('');
+}
+function render(){
+  const query=val('search').trim().toLowerCase();
+  const matches=tools.filter(t=>(activeCategory==='All'||t.cat===activeCategory) && `${t.name} ${t.desc} ${t.cat}`.toLowerCase().includes(query));
+  byId('grid').innerHTML=matches.map(t=>`<article class="tool"><div class="tool-icon" aria-hidden="true">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><button type="button" data-open-tool="${t.id}">Open tool →</button></article>`).join('');
+  byId('empty').style.display=matches.length?'none':'block';
+}
+function filterTools(){ activeCategory='All'; renderFilters(); render(); byId('tools').scrollIntoView({behavior:'smooth',block:'start'}); }
+function setCat(category){activeCategory=category;renderFilters();render();}
+function closeTool(){byId('panel').classList.remove('open');}
+function openTool(id){
+  const tool=tools.find(t=>t.id===id); if(!tool)return;
+  byId('panelTitle').textContent=tool.name;
+  byId('toolUI').innerHTML=toolMarkup(id);
+  byId('panel').classList.add('open');
+  byId('panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const textArea = `<label for="txt">Your text</label><textarea id="txt" placeholder="Type or paste your text here…"></textarea>`;
 function toolMarkup(id){
-const textArea='<label for="txt">Your text</label><textarea id="txt" placeholder="Type or paste your text here…"></textarea>';
-switch(id){
-case'word':return textArea+'<div class="actions"><button class="btn" onclick="countWords()">Count text</button><button class="btn secondary" onclick="document.getElementById(\\'txt\\').value=\\'\\';document.getElementById(\\'out\\').textContent=\\'\\'">Clear</button></div><div class="result" id="out">Your statistics will appear here.</div>';
-case'case':return textArea+'<div class="actions"><button class="btn" onclick="convertCase(\\'upper\\')">UPPERCASE</button><button class="btn" onclick="convertCase(\\'lower\\')">lowercase</button><button class="btn" onclick="convertCase(\\'title\\')">Title Case</button><button class="btn secondary" onclick="copyText()">Copy result</button></div><div class="result" id="out"></div>';
-case'remove':return textArea+'<div class="actions"><button class="btn" onclick="document.getElementById(\\'out\\').textContent=document.getElementById(\\'txt\\').value.replace(/[ \\\\t]+/g,\\' \\\\').replace(/ *\\\\n */g,\\'\\\\n\\').trim()">Clean spaces</button><button class="btn secondary" onclick="copyText()">Copy result</button></div><div class="result" id="out"></div>';
-case'percent':return '<label>What is <input id="a" type="number" placeholder="e.g. 20"> % of <input id="b" type="number" placeholder="e.g. 150"></label><button class="btn" onclick="document.getElementById(\\'out\\').textContent=(Number(a.value)*Number(b.value)/100).toLocaleString()">Calculate</button><div class="result" id="out"></div><p class="note">This calculates A percent of B.</p>';
-case'age':return '<label>Date of birth</label><input id="dob" type="date"><button class="btn" onclick="calcAge()">Calculate age</button><div class="result" id="out"></div>';
-case'bmi':return '<label>Weight (kg)</label><input id="weight" type="number" min="1" placeholder="e.g. 70"><label>Height (cm)</label><input id="height" type="number" min="1" placeholder="e.g. 175"><button class="btn" onclick="calcBMI()">Calculate BMI</button><div class="result" id="out"></div><p class="note">BMI is a screening estimate, not a medical diagnosis.</p>';
-case'password':return '<label>Password length</label><input id="plen" type="number" min="8" max="64" value="16"><label><input id="symbols" type="checkbox" checked style="width:auto"> Include symbols</label><button class="btn" onclick="makePassword()">Generate password</button><div class="result" id="out"></div><button class="btn secondary" onclick="copyText()">Copy password</button>';
-case'json':return '<label>JSON input</label><textarea id="txt" placeholder=\\'{ "name": "SmartToolsHub" }\\'></textarea><button class="btn" onclick="formatJSON()">Format & validate</button><div class="result" id="out"></div>';
-case'image':case'resize':return '<label>Select image</label><input id="file" type="file" accept="image/*"><label>Width (pixels) — leave blank to keep original width</label><input id="iw" type="number" min="1" placeholder="e.g. 1200"><label>Quality (0.1–1)</label><input id="quality" type="number" min="0.1" max="1" step="0.1" value="0.8"><button class="btn" onclick="processImage(\\''+id+'\\')">Process image</button><div class="result" id="out">Choose an image to begin. Processing happens in your browser.</div>';
-case'meta':return '<label>Page or article topic</label><input id="topic" placeholder="e.g. Best free image editing tools"><label>Website or brand name (optional)</label><input id="brand" placeholder="SmartToolsHub"><button class="btn" onclick="document.getElementById(\\'out\\').textContent=makeMeta()">Generate draft</button><div class="result" id="out"></div><p class="note">Review and edit the generated copy before publishing.</p>';
-case'bio':return '<label>Your name or brand</label><input id="brand" placeholder="Your name"><label>Role / niche</label><input id="topic" placeholder="e.g. Designer, fitness coach, student"><label>Key interests or skills</label><input id="skills" placeholder="e.g. creativity, technology, travel"><button class="btn" onclick="makeBio()">Generate bio</button><div class="result" id="out"></div>';
+  switch(id){
+    case 'word': return `${textArea}<div class="actions"><button class="btn" data-action="count">Count text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out">Your statistics will appear here.</div>`;
+    case 'case': return `${textArea}<div class="actions"><button class="btn" data-action="upper">UPPERCASE</button><button class="btn" data-action="lower">lowercase</button><button class="btn" data-action="titlecase">Title Case</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
+    case 'remove': return `${textArea}<div class="actions"><button class="btn" data-action="clean">Clean spaces</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
+    case 'percent': return `<label for="a">Percentage (%)</label><input id="a" type="number" placeholder="e.g. 20"><label for="b">Number</label><input id="b" type="number" placeholder="e.g. 150"><button class="btn" data-action="percent">Calculate</button><div class="result" id="out"></div><p class="note">Calculates what percentage A is of number B.</p>`;
+    case 'age': return `<label for="dob">Date of birth</label><input id="dob" type="date"><button class="btn" data-action="age">Calculate age</button><div class="result" id="out"></div>`;
+    case 'bmi': return `<label for="weight">Weight (kg)</label><input id="weight" type="number" min="1" placeholder="e.g. 70"><label for="height">Height (cm)</label><input id="height" type="number" min="1" placeholder="e.g. 175"><button class="btn" data-action="bmi">Calculate BMI</button><div class="result" id="out"></div><p class="note">BMI is a screening estimate, not a medical diagnosis.</p>`;
+    case 'password': return `<label for="plen">Password length (8–64)</label><input id="plen" type="number" min="8" max="64" value="16"><label><input id="symbols" type="checkbox" checked style="width:auto"> Include symbols</label><button class="btn" data-action="password">Generate password</button><div class="result" id="out"></div><button class="btn secondary" data-action="copy">Copy password</button>`;
+    case 'json': return `<label for="txt">JSON input</label><textarea id="txt" placeholder='{ "name": "SmartToolsHub" }'></textarea><button class="btn" data-action="json">Format &amp; validate</button><div class="result" id="out"></div>`;
+    case 'image': case 'resize': return `<label for="file">Select image</label><input id="file" type="file" accept="image/*"><label for="iw">Target width (pixels)</label><input id="iw" type="number" min="1" placeholder="Leave blank to keep original width"><label for="quality">JPEG quality (0.1–1)</label><input id="quality" type="number" min="0.1" max="1" step="0.1" value="0.8"><button class="btn" data-action="image" data-mode="${id}">Process image</button><div class="result" id="out">Choose an image to begin. Processing happens in your browser.</div>`;
+    case 'meta': return `<label for="topic">Page or article topic</label><input id="topic" placeholder="e.g. Best free image editing tools"><label for="brand">Website or brand name (optional)</label><input id="brand" placeholder="SmartToolsHub"><button class="btn" data-action="meta">Generate draft</button><div class="result" id="out"></div><p class="note">Review and edit the generated copy before publishing.</p>`;
+    case 'bio': return `<label for="brand">Your name or brand</label><input id="brand" placeholder="Your name"><label for="topic">Role / niche</label><input id="topic" placeholder="e.g. Designer, coach, student"><label for="skills">Key interests or skills</label><input id="skills" placeholder="e.g. creativity, technology, travel"><button class="btn" data-action="bio">Generate bio</button><div class="result" id="out"></div>`;
+    default:return '<p>This tool is not available yet.</p>';
+  }
 }
+function countWords(){const s=val('txt').trim(), words=s?s.split(/\s+/).length:0;output(`Words: ${words}\nCharacters (with spaces): ${val('txt').length}\nCharacters (without spaces): ${val('txt').replace(/\s/g,'').length}\nSentences: ${(s.match(/[.!?]+(?=\s|$)/g)||[]).length}\nParagraphs: ${s?s.split(/\n\s*\n/).filter(x=>x.trim()).length:0}`);}
+function convertCase(type){let s=val('txt');if(type==='upper')s=s.toUpperCase();if(type==='lower')s=s.toLowerCase();if(type==='title')s=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());output(s);}
+async function copyText(){const s=byId('out')?.textContent||'';try{await navigator.clipboard.writeText(s);output(s+'\n\nCopied to clipboard.');}catch(e){output(s+'\n\nClipboard access is unavailable in this browser.');}}
+function calcAge(){if(!val('dob')){output('Please enter your date of birth.');return;}const d=new Date(val('dob')+'T00:00:00'),now=new Date();if(Number.isNaN(d.getTime())||d>now){output('Please enter a valid date in the past.');return;}let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}if(m<0){y--;m+=12;}output(`Age: ${y} years, ${m} months and ${day} days`);}
+function calcBMI(){const w=Number(val('weight')),h=Number(val('height'))/100;if(w<=0||h<=0){output('Enter a valid weight and height.');return;}const v=w/(h*h);output(`BMI: ${v.toFixed(1)}\n${v<18.5?'Below the standard adult range':v<25?'Within the standard adult range':v<30?'Above the standard adult range':'High BMI range'}\nAdult BMI categories are broad screening guidance only.`);}
+function makePassword(){const n=Math.max(8,Math.min(64,Number(val('plen'))||16)),symbols=byId('symbols').checked,chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+(symbols?'!@#$%^&*()-_=+[]{}?':'');const a=new Uint32Array(n);crypto.getRandomValues(a);output(Array.from(a,x=>chars[x%chars.length]).join(''));}
+function formatJSON(){try{output(JSON.stringify(JSON.parse(val('txt')),null,2));}catch(e){output('Invalid JSON: '+e.message);}}
+function processImage(mode){const file=byId('file').files[0];if(!file){output('Please select an image first.');return;}const reader=new FileReader();reader.onerror=()=>output('Could not read this image.');reader.onload=()=>{const img=new Image();img.onerror=()=>output('This image could not be opened.');img.onload=()=>{let w=Number(val('iw'))||img.width;if(mode==='resize'&&!val('iw'))w=img.width;w=Math.max(1,Math.min(10000,w));const h=Math.max(1,Math.round(img.height*(w/img.width)));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);const quality=Math.max(.1,Math.min(1,Number(val('quality'))||.8));canvas.toBlob(blob=>{if(!blob){output('Could not process this image.');return;}const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='smarttoolshub-image.jpg';link.textContent='Download processed image';const el=byId('out');el.textContent=`Original: ${(file.size/1024).toFixed(1)} KB\nNew: ${(blob.size/1024).toFixed(1)} KB\nDimensions: ${w} × ${h}\n`;el.append(document.createElement('br'),link);},'image/jpeg',quality);};img.src=reader.result;};reader.readAsDataURL(file);}
+function makeMeta(){const topic=val('topic').trim(),brand=val('brand').trim();if(!topic){output('Enter a topic first.');return;}output(`${topic}${brand?' | '+brand:''}. Discover practical tips, useful resources and simple solutions in this helpful guide. Learn more today.`.slice(0,160));}
+function makeBio(){const brand=val('brand').trim()||'I',topic=val('topic').trim()||'curious creator',skills=val('skills').trim();output(`${brand} — ${topic}${skills?'. Passionate about '+skills:''}. Sharing ideas, learning every day and building something meaningful.`);}
+function runToolAction(action,button){
+ switch(action){
+  case 'count':countWords();break;
+  case 'clear':if(byId('txt'))byId('txt').value='';output('');break;
+  case 'upper':convertCase('upper');break;case 'lower':convertCase('lower');break;case 'titlecase':convertCase('title');break;
+  case 'copy':copyText();break;
+  case 'clean':byId('txt').value=val('txt').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim();output(val('txt'));break;
+  case 'percent':{const a=Number(val('a')),b=Number(val('b'));if(!val('a')||!val('b'))output('Enter both numbers.');else output(`${(a*b/100).toLocaleString()} (${a}% of ${b})`);break;}
+  case 'age':calcAge();break;case 'bmi':calcBMI();break;case 'password':makePassword();break;case 'json':formatJSON();break;
+  case 'image':processImage(button.dataset.mode);break;case 'meta':makeMeta();break;case 'bio':makeBio();break;
+ }
 }
-function countWords(){let s=txt.value.trim(),words=s?s.split(/\\s+/).length:0;out.textContent=`Words: ${words}\\nCharacters (with spaces): ${txt.value.length}\\nCharacters (without spaces): ${txt.value.replace(/\\s/g,'').length}\\nSentences: ${(s.match(/[.!?]+(?=\\s|$)/g)||[]).length}\\nParagraphs: ${s?s.split(/\\n\\s*\\n/).filter(x=>x.trim()).length:0}`}
-function convertCase(type){let s=txt.value;if(type==='upper')s=s.toUpperCase();if(type==='lower')s=s.toLowerCase();if(type==='title')s=s.toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase());out.textContent=s}
-function copyText(){let s=out.textContent;navigator.clipboard?.writeText(s).then(()=>{out.textContent=s+'\\n\\nCopied to clipboard.'}).catch(()=>{})}
-function calcAge(){let d=new Date(dob.value+'T00:00:00'),now=new Date();if(!dob.value||d>now){out.textContent='Please enter a valid date in the past.';return}let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}out.textContent=`Age: ${y} years, ${m} months and ${day} days`}
-function calcBMI(){let w=Number(weight.value),h=Number(height.value)/100;if(w<=0||h<=0){out.textContent='Enter a valid weight and height.';return}let v=w/(h*h);out.textContent=`BMI: ${v.toFixed(1)}\\n${v<18.5?'Below the standard adult range':v<25?'Within the standard adult range':v<30?'Above the standard adult range':'High BMI range'}\\nAdult BMI categories are broad screening guidance only.`}
-function makePassword(){let n=Math.max(8,Math.min(64,Number(plen.value)||16)),chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+(symbols.checked?'!@#$%^&*()-_=+[]{}?':'');let a=new Uint32Array(n);crypto.getRandomValues(a);out.textContent=Array.from(a,x=>chars[x%chars.length]).join('')}
-function formatJSON(){try{out.textContent=JSON.stringify(JSON.parse(txt.value),null,2)}catch(e){out.textContent='Invalid JSON: '+e.message}}
-function processImage(mode){let f=file.files[0];if(!f){out.textContent='Please select an image first.';return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let w=Number(iw.value)||img.width,h=Math.round(img.height*(w/img.width));if(mode==='resize'&&!iw.value){w=img.width;h=img.height}let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(blob=>{if(!blob){out.textContent='Could not process this image.';return}let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='smarttoolshub-image.jpg';a.textContent='Download processed image';out.textContent=`Original: ${(f.size/1024).toFixed(1)} KB\\nNew: ${(blob.size/1024).toFixed(1)} KB\\nDimensions: ${w} × ${h}\\n`;out.appendChild(document.createElement('br'));out.appendChild(a)},'image/jpeg',Math.max(.1,Math.min(1,Number(quality.value)||.8))) };img.src=reader.result};reader.readAsDataURL(f)}
-function makeMeta(){let topic=document.getElementById('topic').value.trim(),brand=document.getElementById('brand').value.trim();if(!topic)return'Enter a topic first.';return `${topic}${brand?' | '+brand:''}. Discover practical tips, useful resources and simple solutions in this helpful guide. Learn more today.`.slice(0,160)}
-function makeBio(){let b=brand.value.trim()||'I',t=topic.value.trim()||'curious creator',s=skills.value.trim();out.textContent=`${b} — ${t}${s?'. Passionate about '+s:''}. Sharing ideas, learning every day and building something meaningful.`}
+document.addEventListener('click',event=>{
+ const category=event.target.closest('[data-category]');if(category){setCat(category.dataset.category);return;}
+ const open=event.target.closest('[data-open-tool]');if(open){openTool(open.dataset.openTool);return;}
+ const action=event.target.closest('[data-action]');if(action){runToolAction(action.dataset.action,action);return;}
+ if(event.target.closest('.close'))closeTool();
+});
+byId('search').addEventListener('input',render);
+byId('search').addEventListener('keydown',event=>{if(event.key==='Enter')filterTools();});
+byId('year').textContent=new Date().getFullYear();
+renderFilters();render();
+
 </script>
 </body></html>
