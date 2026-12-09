@@ -116,6 +116,7 @@ function openTool(id){
   byId('panelTitle').textContent=tool.name;
   byId('toolUI').innerHTML=toolMarkup(id);
   byId('panel').classList.add('open');
+  if(id==='case') updateCasePreview();
   if(id==='word'){
     const wordInput = byId('txt');
     if(wordInput){
@@ -131,7 +132,7 @@ const textArea = `<label for="txt">Your text</label><textarea id="txt" placehold
 function toolMarkup(id){
   switch(id){
     case 'word': return `<label for="txt">Your text</label><textarea id="txt" placeholder="Type or paste your text here…" ></textarea><div class="actions"><button class="btn" data-action="count">Count text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out">Your statistics will appear here.</div>`;
-    case 'case': return `${textArea}<div class="actions"><button class="btn" data-action="upper">UPPERCASE</button><button class="btn" data-action="lower">lowercase</button><button class="btn" data-action="titlecase">Title Case</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
+    case 'case': return `${textArea}<p class="note" id="caseCount">Characters: 0 · Words: 0</p><div class="actions"><button class="btn secondary" data-action="copy">Copy original text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out" aria-live="polite"><strong>UPPERCASE</strong>\nYour uppercase text will appear here as you type.\n\n<strong>LOWERCASE</strong>\nYour lowercase text will appear here as you type.\n\n<strong>TITLE CASE</strong>\nYour title case text will appear here as you type.</div>`;
     case 'remove': return `${textArea}<div class="actions"><button class="btn" data-action="clean">Clean spaces</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
     case 'percent': return `
 <label for="percentMode">Calculation type</label>
@@ -163,8 +164,21 @@ function toolMarkup(id){
   }
 }
 function countWords(){const s=val('txt').trim(), words=s?s.split(/\s+/).length:0;output(`Words: ${words}\nCharacters (with spaces): ${val('txt').length}\nCharacters (without spaces): ${val('txt').replace(/\s/g,'').length}\nSentences: ${(s.match(/[.!?]+(?=\s|$)/g)||[]).length}\nParagraphs: ${s?s.split(/\n\s*\n/).filter(x=>x.trim()).length:0}`);}
-function convertCase(type){let s=val('txt');if(type==='upper')s=s.toUpperCase();if(type==='lower')s=s.toLowerCase();if(type==='title')s=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());output(s);}
+function convertCase(type){let s=val('txt');if(!s.trim()){output('Please enter some text first.');return;}if(type==='upper')s=s.toUpperCase();if(type==='lower')s=s.toLowerCase();if(type==='title')s=s.toLowerCase().replace(/\b[\p{L}]/gu,c=>c.toUpperCase());byId('txt').value=s;updateCaseCount();output(s);}
+function updateCaseCount(){const s=val('txt');const el=byId('caseCount');if(el){const words=s.trim()?s.trim().split(/\s+/u).length:0;el.textContent=`Characters: ${s.length} · Words: ${words}`;}}
+function updateCasePreview(){
+  updateCaseCount();
+  const s=val('txt');
+  const el=byId('out');
+  if(!el) return;
+  const upper=s.toUpperCase();
+  const lower=s.toLowerCase();
+  const title=s.toLowerCase().replace(/\b[\p{L}]/gu,c=>c.toUpperCase());
+  // Update all three previews on every input event; no conversion button is needed.
+  el.textContent = `UPPERCASE\n${upper || '—'}\n\nLOWERCASE\n${lower || '—'}\n\nTITLE CASE\n${title || '—'}`;
+}
 async function copyText(){const s=byId('out')?.textContent||'';try{await navigator.clipboard.writeText(s);output(s+'\n\nCopied to clipboard.');}catch(e){output(s+'\n\nClipboard access is unavailable in this browser.');}}
+async function copyCaseText(){const s=val('txt');if(!s.trim()){output('Please enter some text first.');return;}try{await navigator.clipboard.writeText(s);output('Text copied to clipboard.');}catch(e){output('Clipboard access is unavailable. Select and copy the text manually.');}}
 function calcAge(){if(!val('dob')){output('Please enter your date of birth.');return;}const d=new Date(val('dob')+'T00:00:00'),now=new Date();if(Number.isNaN(d.getTime())||d>now){output('Please enter a valid date in the past.');return;}let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}if(m<0){y--;m+=12;}output(`Age: ${y} years, ${m} months and ${day} days`);}
 
 function calcBMI(){
@@ -282,10 +296,11 @@ function runToolAction(action,button){
   case 'clear':
     if(byId('txt')) byId('txt').value='';
     if(byId('panelTitle')?.textContent==='Word Counter') countWords();
+    else if(byId('panelTitle')?.textContent==='Case Converter'){updateCasePreview();}
     else output('');
     break;
   case 'upper':convertCase('upper');break;case 'lower':convertCase('lower');break;case 'titlecase':convertCase('title');break;
-  case 'copy':copyText();break;
+  case 'copy':if(byId('panelTitle')?.textContent==='Case Converter'){copyCaseText();}else{copyText();}break;
   case 'clean':byId('txt').value=val('txt').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim();output(val('txt'));break;
   case 'percent':calcPercentage();break;
   case 'age':calcAge();break;case 'bmi':calcBMI();break;case 'password':makePassword();break;case 'json':formatJSON();break;
@@ -299,9 +314,13 @@ document.addEventListener('click',event=>{
  if(event.target.closest('.close'))closeTool();
 });
 byId('toolUI').addEventListener('input',event=>{
- if(event.target && event.target.id==='txt' && byId('panelTitle').textContent==='Word Counter'){
-  countWords();
- }
+ if(!event.target || event.target.id!=='txt') return;
+ const title=byId('panelTitle')?.textContent;
+ if(title==='Word Counter') countWords();
+ if(title==='Case Converter') updateCasePreview();
+});
+byId('toolUI').addEventListener('keyup',event=>{
+ if(event.target?.id==='txt' && byId('panelTitle')?.textContent==='Case Converter') updateCasePreview();
 });
 byId('search').addEventListener('input',render);
 byId('search').addEventListener('keydown',event=>{if(event.key==='Enter')filterTools();});
