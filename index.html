@@ -43,13 +43,13 @@ main{max-width:1160px;margin:-24px auto 0;padding:0 22px 60px}.stats{display:gri
 .note{font-size:12px;color:var(--muted);margin-top:10px}.empty{display:none;color:var(--muted);padding:25px;text-align:center}
 footer{background:#101a35;color:#c8d2e8;padding:35px 22px;text-align:center}footer b{color:white}footer a{color:#8ee5d8}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px}.hero{padding-top:48px}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}nav a{display:none}.search button{padding:11px}.section-head{display:block}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}nav a{display:inline-block;margin:0 8px}nav{flex-wrap:wrap;justify-content:center}nav>div:last-child{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.search button{padding:11px}.section-head{display:block}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#tools">Skip to tools</a>
 <header>
-<nav><div class="logo">SmartTools<span>Hub</span></div><div><a href="#tools">All tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav>
+<nav aria-label="Main navigation"><div class="logo">SmartTools<span>Hub</span></div><div><a href="#tools">All tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav>
 <div class="hero">
 <div class="eyebrow">Simple tools. Smarter work.</div>
 <h1>Everyday tools, all in one place.</h1>
