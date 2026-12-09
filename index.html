@@ -116,12 +116,21 @@ function openTool(id){
   byId('panelTitle').textContent=tool.name;
   byId('toolUI').innerHTML=toolMarkup(id);
   byId('panel').classList.add('open');
+  if(id==='word'){
+    const wordInput = byId('txt');
+    if(wordInput){
+      wordInput.addEventListener('input', countWords);
+      wordInput.addEventListener('keyup', countWords);
+      wordInput.addEventListener('paste', () => setTimeout(countWords, 0));
+    }
+    countWords();
+  }
   byId('panel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 const textArea = `<label for="txt">Your text</label><textarea id="txt" placeholder="Type or paste your text here…"></textarea>`;
 function toolMarkup(id){
   switch(id){
-    case 'word': return `${textArea}<div class="actions"><button class="btn" data-action="count">Count text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out">Your statistics will appear here.</div>`;
+    case 'word': return `<label for="txt">Your text</label><textarea id="txt" placeholder="Type or paste your text here…" ></textarea><div class="actions"><button class="btn" data-action="count">Count text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out">Your statistics will appear here.</div>`;
     case 'case': return `${textArea}<div class="actions"><button class="btn" data-action="upper">UPPERCASE</button><button class="btn" data-action="lower">lowercase</button><button class="btn" data-action="titlecase">Title Case</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
     case 'remove': return `${textArea}<div class="actions"><button class="btn" data-action="clean">Clean spaces</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
     case 'percent': return `
@@ -142,12 +151,12 @@ function toolMarkup(id){
 <input id="weight" type="number" min="1" placeholder="e.g. 70">
 <label for="height">Height (cm)</label>
 <input id="height" type="number" min="1" placeholder="e.g. 175">
-<button class="btn" type="button" onclick="calcBMI()">Calculate BMI</button>
+<button class="btn" type="button" data-action="bmi">Calculate BMI</button>
 <div class="result" id="out"></div>
 <p class="note">BMI is a screening estimate, not a medical diagnosis.</p>`;
     case 'password': return `<label for="plen">Password length (8–64)</label><input id="plen" type="number" min="8" max="64" value="16"><label><input id="symbols" type="checkbox" checked style="width:auto"> Include symbols</label><button class="btn" data-action="password">Generate password</button><div class="result" id="out"></div><button class="btn secondary" data-action="copy">Copy password</button>`;
     case 'json': return `<label for="txt">JSON input</label><textarea id="txt" placeholder='{ "name": "SmartToolsHub" }'></textarea><button class="btn" data-action="json">Format &amp; validate</button><div class="result" id="out"></div>`;
-    case 'image': case 'resize': return `<label for="file">Select image</label><input id="file" type="file" accept="image/*"><label for="iw">Target width (pixels)</label><input id="iw" type="number" min="1" placeholder="Leave blank to keep original width"><label for="quality">JPEG quality (0.1–1)</label><input id="quality" type="number" min="0.1" max="1" step="0.1" value="0.8"><button class="btn" data-action="image" data-mode="${id}">Process image</button><div class="result" id="out">Choose an image to begin. Processing happens in your browser.</div>`;
+    case 'image': case 'resize': return `<label for="file">Select image</label><input id="file" type="file" accept="image/*"><label for="iw">Maximum width (pixels, optional)</label><input id="iw" type="number" min="1" max="10000" placeholder="Leave blank to keep original width"><label for="ih">Maximum height (pixels, optional)</label><input id="ih" type="number" min="1" max="10000" placeholder="Leave blank to keep original height"><p class="note">If you enter both dimensions, the image will fit inside that size without stretching.</p><label for="quality">JPEG quality (0.1–1)</label><input id="quality" type="number" min="0.1" max="1" step="0.1" value="0.8"><button class="btn" data-action="image" data-mode="${id}">Process image</button><div class="result" id="out">Choose an image to begin. Processing happens in your browser.</div>`;
     case 'meta': return `<label for="topic">Page or article topic</label><input id="topic" placeholder="e.g. Best free image editing tools"><label for="brand">Website or brand name (optional)</label><input id="brand" placeholder="SmartToolsHub"><button class="btn" data-action="meta">Generate draft</button><div class="result" id="out"></div><p class="note">Review and edit the generated copy before publishing.</p>`;
     case 'bio': return `<label for="brand">Your name or brand</label><input id="brand" placeholder="Your name"><label for="topic">Role / niche</label><input id="topic" placeholder="e.g. Designer, coach, student"><label for="skills">Key interests or skills</label><input id="skills" placeholder="e.g. creativity, technology, travel"><button class="btn" data-action="bio">Generate bio</button><div class="result" id="out"></div>`;
     default:return '<p>This tool is not available yet.</p>';
@@ -228,13 +237,53 @@ function calcPercentage(){
 
 function makePassword(){const n=Math.max(8,Math.min(64,Number(val('plen'))||16)),symbols=byId('symbols').checked,chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+(symbols?'!@#$%^&*()-_=+[]{}?':'');const a=new Uint32Array(n);crypto.getRandomValues(a);output(Array.from(a,x=>chars[x%chars.length]).join(''));}
 function formatJSON(){try{output(JSON.stringify(JSON.parse(val('txt')),null,2));}catch(e){output('Invalid JSON: '+e.message);}}
-function processImage(mode){const file=byId('file').files[0];if(!file){output('Please select an image first.');return;}const reader=new FileReader();reader.onerror=()=>output('Could not read this image.');reader.onload=()=>{const img=new Image();img.onerror=()=>output('This image could not be opened.');img.onload=()=>{let w=Number(val('iw'))||img.width;if(mode==='resize'&&!val('iw'))w=img.width;w=Math.max(1,Math.min(10000,w));const h=Math.max(1,Math.round(img.height*(w/img.width)));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);const quality=Math.max(.1,Math.min(1,Number(val('quality'))||.8));canvas.toBlob(blob=>{if(!blob){output('Could not process this image.');return;}const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='smarttoolshub-image.jpg';link.textContent='Download processed image';const el=byId('out');el.textContent=`Original: ${(file.size/1024).toFixed(1)} KB\nNew: ${(blob.size/1024).toFixed(1)} KB\nDimensions: ${w} × ${h}\n`;el.append(document.createElement('br'),link);},'image/jpeg',quality);};img.src=reader.result;};reader.readAsDataURL(file);}
+function processImage(mode){
+  const file=byId('file').files[0];
+  if(!file){output('Please select an image first.');return;}
+  const widthText=val('iw').trim(),heightText=val('ih').trim();
+  const maxWidth=widthText?Number(widthText):Infinity;
+  const maxHeight=heightText?Number(heightText):Infinity;
+  if((widthText&&(!Number.isFinite(maxWidth)||maxWidth<=0))||(heightText&&(!Number.isFinite(maxHeight)||maxHeight<=0))){output('Enter valid positive dimensions.');return;}
+  if(maxWidth===Infinity&&maxHeight===Infinity&&mode==='resize'){output('Enter a maximum width or height to resize the image.');return;}
+  const reader=new FileReader();
+  reader.onerror=()=>output('Could not read this image.');
+  reader.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>output('This image could not be opened.');
+    img.onload=()=>{
+      const scale=Math.min(1,maxWidth/img.width,maxHeight/img.height);
+      const w=Math.max(1,Math.round(img.width*scale));
+      const h=Math.max(1,Math.round(img.height*scale));
+      const canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;
+      const context=canvas.getContext('2d');
+      if(!context){output('Image processing is not supported in this browser.');return;}
+      context.fillStyle='#ffffff';context.fillRect(0,0,w,h);
+      context.drawImage(img,0,0,w,h);
+      const quality=Math.max(.1,Math.min(1,Number(val('quality'))||.8));
+      canvas.toBlob(blob=>{
+        if(!blob){output('Could not process this image.');return;}
+        const url=URL.createObjectURL(blob),link=document.createElement('a');
+        link.href=url;link.download='smarttoolshub-image.jpg';link.textContent='Download processed image';
+        const el=byId('out');
+        el.textContent=`Original: ${(file.size/1024).toFixed(1)} KB\nNew: ${(blob.size/1024).toFixed(1)} KB\nDimensions: ${w} × ${h}\n`;
+        el.append(document.createElement('br'),link);
+      },'image/jpeg',quality);
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
 function makeMeta(){const topic=val('topic').trim(),brand=val('brand').trim();if(!topic){output('Enter a topic first.');return;}output(`${topic}${brand?' | '+brand:''}. Discover practical tips, useful resources and simple solutions in this helpful guide. Learn more today.`.slice(0,160));}
 function makeBio(){const brand=val('brand').trim()||'I',topic=val('topic').trim()||'curious creator',skills=val('skills').trim();output(`${brand} — ${topic}${skills?'. Passionate about '+skills:''}. Sharing ideas, learning every day and building something meaningful.`);}
 function runToolAction(action,button){
  switch(action){
   case 'count':countWords();break;
-  case 'clear':if(byId('txt'))byId('txt').value='';output('');break;
+  case 'clear':
+    if(byId('txt')) byId('txt').value='';
+    if(byId('panelTitle')?.textContent==='Word Counter') countWords();
+    else output('');
+    break;
   case 'upper':convertCase('upper');break;case 'lower':convertCase('lower');break;case 'titlecase':convertCase('title');break;
   case 'copy':copyText();break;
   case 'clean':byId('txt').value=val('txt').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim();output(val('txt'));break;
@@ -248,6 +297,11 @@ document.addEventListener('click',event=>{
  const open=event.target.closest('[data-open-tool]');if(open){openTool(open.dataset.openTool);return;}
  const action=event.target.closest('[data-action]');if(action){runToolAction(action.dataset.action,action);return;}
  if(event.target.closest('.close'))closeTool();
+});
+byId('toolUI').addEventListener('input',event=>{
+ if(event.target && event.target.id==='txt' && byId('panelTitle').textContent==='Word Counter'){
+  countWords();
+ }
 });
 byId('search').addEventListener('input',render);
 byId('search').addEventListener('keydown',event=>{if(event.key==='Enter')filterTools();});
