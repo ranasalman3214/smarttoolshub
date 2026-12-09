@@ -170,32 +170,21 @@ function calcBMI(){
   const weight = Number(weightText);
   const height = Number(heightText);
 
-  if(!Number.isFinite(weight) || !Number.isFinite(height) ||
-     weight <= 0 || height <= 0){
+  if(!Number.isFinite(weight) || !Number.isFinite(height) || weight <= 0 || height <= 0){
     output('Please enter valid weight and height.');
     return;
   }
 
   const heightInMeters = height / 100;
   const bmi = weight / (heightInMeters * heightInMeters);
-
   let category;
 
-  if(bmi < 18.5){
-    category = 'Below the standard adult range';
-  } else if(bmi < 25){
-    category = 'Within the standard adult range';
-  } else if(bmi < 30){
-    category = 'Above the standard adult range';
-  } else {
-    category = 'High BMI range';
-  }
+  if(bmi < 18.5) category = 'Below the standard adult range';
+  else if(bmi < 25) category = 'Within the standard adult range';
+  else if(bmi < 30) category = 'Above the standard adult range';
+  else category = 'High BMI range';
 
-  output(
-    `Your BMI: ${bmi.toFixed(1)}\n` +
-    `Category: ${category}\n` +
-    'BMI is a general screening estimate.'
-  );
+  output(`Your BMI: ${bmi.toFixed(1)}\nCategory: ${category}\nBMI is a general screening estimate.`);
 }
 
 function calcPercentage(){
