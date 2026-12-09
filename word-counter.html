@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Count words, characters, sentences and paragraphs instantly with the free SmartToolsHub online Word Counter. Paste or type your text to see live results.">
+<meta name="theme-color" content="#101a35">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ranasalman3214.github.io/smarttoolshub/word-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolsHub">
+<meta property="og:title" content="Free Online Word Counter – Count Words & Characters | SmartToolsHub">
+<meta property="og:description" content="Count words, characters, sentences and paragraphs instantly with this free online Word Counter.">
+<meta property="og:url" content="https://ranasalman3214.github.io/smarttoolshub/word-counter.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Word Counter | SmartToolsHub">
+<meta name="twitter:description" content="Count words, characters, sentences and paragraphs instantly.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SmartToolsHub Word Counter",
+  "url": "https://ranasalman3214.github.io/smarttoolshub/word-counter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "A free online tool to count words, characters, sentences and paragraphs."
+}
+</script>
+<title>Free Online Word Counter – Count Words &amp; Characters | SmartToolsHub</title>
+<style>
+:root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px 22px}
+nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:850;font-size:21px;letter-spacing:-.6px;color:#fff;text-decoration:none}.logo span{color:#7ee2d4}
+nav a:not(.logo){color:#dce5ff;text-decoration:none;font-size:14px}
+main{max-width:1000px;margin:42px auto;padding:0 22px 55px}
+.intro{text-align:center;margin:0 auto 28px;max-width:760px}
+.eyebrow{color:#5556cf;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0}
+.intro p{color:var(--muted);margin:12px auto}
+.workspace,.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+label{display:block;font-weight:750;margin:0 0 9px}
+textarea{width:100%;min-height:250px;resize:vertical;border:1px solid #dce2ee;border-radius:12px;padding:15px;font:15px/1.6 inherit;color:var(--ink);outline-color:var(--brand)}
+textarea:focus{border-color:var(--brand);outline:2px solid #5b5ce222}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.metric{background:#f5f6ff;border:1px solid #e5e7ff;border-radius:12px;padding:15px;text-align:center}
+.metric strong{display:block;font-size:27px;line-height:1.3;color:#4546bf;font-variant-numeric:tabular-nums}
+.metric span{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--brand);color:#fff}.secondary{background:#edf0f7;color:#26334f}
+.status{min-height:24px;color:var(--muted);font-size:13px;margin:8px 0 0}
+.info{margin-top:24px}.info h2{font-size:22px;margin:0 0 8px}.info h3{font-size:17px;margin:20px 0 5px}.info p,.info li{color:#59657d}
+.info a{color:#4849c6}
+footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}
+footer a{color:#8ee5d8}
+@media(max-width:600px){main{margin-top:28px}.workspace,.info{padding:16px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:span 2}textarea{min-height:210px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main navigation">
+<a class="logo" href="index.html">SmartTools<span>Hub</span></a>
+<div><a href="index.html#tools">All tools</a></div>
+</nav>
+</header>
+<main>
+<section class="intro">
+<div class="eyebrow">Free text tool</div>
+<h1>Online Word Counter</h1>
+<p>Count words, characters, sentences and paragraphs as you type. Paste your text below to get instant results — no sign-up or download needed.</p>
+</section>
+<section class="workspace" aria-label="Word counter tool">
+<label for="textInput">Enter or paste your text</label>
+<textarea id="textInput" placeholder="Start typing or paste your text here..." spellcheck="true"></textarea>
+<div class="metrics" aria-live="polite" aria-atomic="true">
+<div class="metric"><strong id="words">0</strong><span>Words</span></div>
+<div class="metric"><strong id="characters">0</strong><span>Characters</span></div>
+<div class="metric"><strong id="noSpaces">0</strong><span>Characters (no spaces)</span></div>
+<div class="metric"><strong id="sentences">0</strong><span>Sentences</span></div>
+<div class="metric"><strong id="paragraphs">0</strong><span>Paragraphs</span></div>
+<div class="metric"><strong id="reading">0 min</strong><span>Estimated reading time</span></div>
+</div>
+<div class="actions">
+<button class="primary" id="copyButton" type="button">Copy text</button>
+<button class="secondary" id="clearButton" type="button">Clear text</button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite">Results update automatically as you type.</p>
+</section>
+<section class="info">
+<h2>How to use the Word Counter</h2>
+<ol>
+<li>Type directly into the text box or paste text from a document.</li>
+<li>View the live word, character, sentence and paragraph counts.</li>
+<li>Use Copy text to copy your text, or Clear text to start again.</li>
+</ol>
+<h3>What does this tool count?</h3>
+<p><strong>Words:</strong> Groups of text separated by whitespace. <strong>Characters:</strong> All characters, including spaces and line breaks. <strong>Characters (no spaces):</strong> The character total after whitespace is removed. Sentence and paragraph counts are useful estimates based on common punctuation and blank-line formatting.</p>
+<h3>Who can use an online word counter?</h3>
+<p>Writers, students, bloggers, editors and professionals can use a word counter to check assignments, articles, emails, social posts and other written content.</p>
+<p>Explore more free browser-based tools on the <a href="index.html">SmartToolsHub homepage</a>.</p>
+</section>
+</main>
+<footer><strong>SmartToolsHub</strong><p>Free online tools for everyday work.</p><p><a href="index.html">All tools</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a></p></footer>
+<script>
+const input = document.getElementById('textInput');
+const byId = id => document.getElementById(id);
+function updateCounts() {
+  const text = input.value;
+  const trimmed = text.trim();
+  const words = trimmed ? trimmed.split(/\s+/u).length : 0;
+  const sentences = trimmed ? (trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/gu) || []).filter(s => s.trim()).length : 0;
+  const paragraphs = trimmed ? trimmed.split(/\n\s*\n/u).filter(p => p.trim()).length : 0;
+  byId('words').textContent = words.toLocaleString();
+  byId('characters').textContent = text.length.toLocaleString();
+  byId('noSpaces').textContent = text.replace(/\s/gu, '').length.toLocaleString();
+  byId('sentences').textContent = sentences.toLocaleString();
+  byId('paragraphs').textContent = paragraphs.toLocaleString();
+  byId('reading').textContent = words ? Math.max(1, Math.ceil(words / 200)) + ' min' : '0 min';
+}
+input.addEventListener('input', updateCounts);
+byId('clearButton').addEventListener('click', () => {
+  input.value = '';
+  updateCounts();
+  byId('status').textContent = 'Text cleared.';
+  input.focus();
+});
+byId('copyButton').addEventListener('click', async () => {
+  if (!input.value) {
+    byId('status').textContent = 'There is no text to copy yet.';
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(input.value);
+    byId('status').textContent = 'Text copied to clipboard.';
+  } catch (error) {
+    input.focus();
+    input.select();
+    byId('status').textContent = 'Select the highlighted text and copy it manually.';
+  }
+});
+updateCounts();
+</script>
+</body>
+</html>
