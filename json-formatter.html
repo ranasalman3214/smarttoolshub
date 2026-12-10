@@ -141,11 +141,11 @@ function parseInput(){
 
   if(!source){
     showStatus('Please enter some JSON first.','error');
-    return null;
+    return {ok:false};
   }
 
   try{
-    return JSON.parse(source);
+    return {ok:true,value:JSON.parse(source)};
   }catch(error){
     const match=error.message.match(/position\s+(\d+)/i);
     const position=match?Number(match[1]):null;
@@ -161,7 +161,7 @@ function parseInput(){
     showStatus(message,'error');
     latestResult='';
     $('jsonOutput').textContent='No result. Fix the JSON input and try again.';
-    return null;
+    return {ok:false};
   }
 }
 
@@ -172,29 +172,30 @@ function renderResult(value,message){
 }
 
 function formatJSON(){
-  const value=parseInput();
-  if(value===null)return;
+  const parsed=parseInput();
+  if(!parsed.ok)return;
 
   renderResult(
-    JSON.stringify(value,null,2),
+    JSON.stringify(parsed.value,null,2),
     'Valid JSON formatted successfully.'
   );
 }
 
 function minifyJSON(){
-  const value=parseInput();
-  if(value===null)return;
+  const parsed=parseInput();
+  if(!parsed.ok)return;
 
   renderResult(
-    JSON.stringify(value),
+    JSON.stringify(parsed.value),
     'Valid JSON minified successfully.'
   );
 }
 
 function validateJSON(){
-  const value=parseInput();
-  if(value===null)return;
+  const parsed=parseInput();
+  if(!parsed.ok)return;
 
+  const value=parsed.value;
   const type=value===null?'null':Array.isArray(value)?'array':typeof value;
   latestResult=JSON.stringify(value,null,2);
   $('jsonOutput').textContent=latestResult;
