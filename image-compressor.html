@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compress images online for free. Adjust image quality, compare original and compressed file sizes, preview and download JPEG or WebP images with SmartToolsHub.">
+<meta name="theme-color" content="#101a35">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ranasalman3214.github.io/smarttoolshub/image-compressor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolsHub">
+<meta property="og:title" content="Free Image Compressor Online | SmartToolsHub">
+<meta property="og:description" content="Compress images in your browser, compare file sizes and download smaller JPEG or WebP files.">
+<meta property="og:url" content="https://ranasalman3214.github.io/smarttoolshub/image-compressor.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Image Compressor | SmartToolsHub">
+<meta name="twitter:description" content="Reduce image file sizes with adjustable quality. Free and browser-based.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub Image Compressor","url":"https://ranasalman3214.github.io/smarttoolshub/image-compressor.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"A free browser-based image compressor with adjustable JPEG and WebP quality."}
+</script>
+<title>Free Image Compressor Online | SmartToolsHub</title>
+<style>
+:root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px 22px}nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:850;font-size:21px;letter-spacing:-.6px;color:#fff;text-decoration:none}.logo span{color:#7ee2d4}nav a:not(.logo){color:#dce5ff;text-decoration:none;font-size:14px}
+main{max-width:1000px;margin:42px auto;padding:0 22px 55px}.intro{text-align:center;margin:0 auto 28px;max-width:760px}.eyebrow{color:#5556cf;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0}.intro p{color:var(--muted);margin:12px auto}
+.workspace,.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+label{display:block;font-weight:750;margin:14px 0 8px}input[type=file],select{width:100%;border:1px solid #dce2ee;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:#fff}input[type=range]{width:100%;accent-color:var(--brand)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.note{font-size:13px;color:var(--muted);margin:10px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button,.download{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.primary{background:var(--brand);color:#fff}.secondary{background:#edf0f7;color:#26334f}
+.status{min-height:24px;color:var(--muted);font-size:13px;margin:8px 0 0}.preview{margin-top:18px;padding:16px;background:#f3f6fb;border:1px solid var(--line);border-radius:12px;text-align:center}.preview img{display:none;max-width:100%;max-height:420px;object-fit:contain}.details{color:var(--muted);font-size:13px;margin-top:10px;overflow-wrap:anywhere}.quality-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.info{margin-top:24px}.info h2{font-size:22px;margin:0 0 8px}.info h3{font-size:17px;margin:20px 0 5px}.info p,.info li{color:#59657d}.info a{color:#4849c6}
+footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}footer a{color:#8ee5d8}
+@media(max-width:600px){main{margin-top:28px}.workspace,.info{padding:16px}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a class="logo" href="index.html">SmartTools<span>Hub</span></a><div><a href="index.html#tools">All tools</a></div></nav></header>
+<main>
+<section class="intro"><div class="eyebrow">Free image tool</div><h1>Image Compressor</h1><p>Reduce image file sizes with adjustable quality. Preview the result, compare file sizes and download your compressed image. Processing happens on your device.</p></section>
+<section class="workspace" aria-label="Image compressor">
+<label for="file">Choose an image</label><input id="file" type="file" accept="image/*">
+<div class="fields">
+<div><label for="format">Output format</label><select id="format"><option value="image/webp">WebP (usually smaller)</option><option value="image/jpeg">JPEG</option></select></div>
+<div><label for="quality">Compression quality</label><div class="quality-line"><span>Smaller file</span><strong id="qualityValue">80%</strong><span>Higher quality</span></div><input id="quality" type="range" min="10" max="100" value="80" step="5"></div>
+</div>
+<p class="note">A lower quality setting usually creates a smaller file. JPEG does not support transparency; transparent areas are filled with white. The original image is not changed.</p>
+<div class="actions"><button class="primary" id="compress" type="button">Compress image</button><button class="secondary" id="clear" type="button">Clear</button></div>
+<div class="preview"><img id="preview" alt="Preview of compressed image"><div id="placeholder">Your compressed image preview will appear here.</div><div class="details" id="details"></div><div class="actions" style="justify-content:center"><a class="download primary" id="download" hidden>Download compressed image</a></div></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+<section class="info">
+<h2>How to compress an image</h2><ol><li>Select an image from your device.</li><li>Choose WebP or JPEG as the output format.</li><li>Adjust the quality slider. Lower values generally produce smaller files.</li><li>Select Compress image, compare the file sizes and download the result.</li></ol>
+<h3>What is image compression?</h3><p>Image compression reduces the amount of data needed to store an image. This can help images load faster on websites and take up less storage space.</p>
+<h3>Are my images uploaded?</h3><p>No. This tool processes the selected image locally in your browser. Your image is not sent to a server.</p>
+<p>Explore more free tools on the <a href="index.html">SmartToolsHub homepage</a>.</p>
+</section>
+</main>
+<footer><strong>SmartToolsHub</strong><p>Free online tools for everyday work.</p><p><a href="index.html">All tools</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a></p></footer>
+<script>
+const $=id=>document.getElementById(id);
+let compressedUrl='';
+function resetPreview(){
+ if(compressedUrl){URL.revokeObjectURL(compressedUrl);compressedUrl='';}
+ $('preview').removeAttribute('src');$('preview').style.display='none';
+ $('placeholder').style.display='block';$('details').textContent='';
+ $('download').hidden=true;$('download').removeAttribute('href');
+}
+function compressImage(){
+ const file=$('file').files[0];
+ if(!file){$('status').textContent='Please select an image first.';return;}
+ if(!file.type.startsWith('image/')){$('status').textContent='Please choose a valid image file.';return;}
+ const reader=new FileReader();
+ reader.onerror=()=>$('status').textContent='Could not read this image. Please try another file.';
+ reader.onload=()=>{
+  const img=new Image();
+  img.onerror=()=>$('status').textContent='This image format could not be opened by your browser.';
+  img.onload=()=>{
+   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+   const ctx=canvas.getContext('2d');
+   if(!ctx){$('status').textContent='Image processing is not supported in this browser.';return;}
+   const type=$('format').value;
+   if(type==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);}
+   ctx.drawImage(img,0,0);
+   const quality=Number($('quality').value)/100;
+   canvas.toBlob(blob=>{
+    if(!blob){$('status').textContent='Could not compress this image. Try another image or format.';return;}
+    resetPreview();compressedUrl=URL.createObjectURL(blob);
+    $('preview').src=compressedUrl;$('preview').style.display='inline-block';$('placeholder').style.display='none';
+    const saved=file.size?((1-blob.size/file.size)*100):0;
+    const comparison=saved>=0? saved.toFixed(1)+'% smaller':Math.abs(saved).toFixed(1)+'% larger';
+    $('details').textContent='Original: '+(file.size/1024).toFixed(1)+' KB · Compressed: '+(blob.size/1024).toFixed(1)+' KB · '+comparison+' · '+img.naturalWidth+' × '+img.naturalHeight+' px';
+    const ext=type==='image/webp'?'webp':'jpg';
+    $('download').href=compressedUrl;$('download').download='smarttoolshub-compressed-image.'+ext;$('download').hidden=false;
+    $('status').textContent='Compression complete. Review the size comparison and download your image.';
+   },type,quality);
+  };
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+$('quality').addEventListener('input',()=>{$('qualityValue').textContent=$('quality').value+'%';});
+$('compress').addEventListener('click',compressImage);
+$('clear').addEventListener('click',()=>{
+ $('file').value='';$('quality').value='80';$('qualityValue').textContent='80%';$('format').value='image/webp';resetPreview();
+ $('status').textContent='Image and settings cleared.';
+});
+$('file').addEventListener('change',()=>{resetPreview();$('status').textContent='Image selected. Choose a format and quality, then compress.';});
+</script>
+</body>
+</html>
