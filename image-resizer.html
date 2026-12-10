@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resize images online for free. Set a maximum width and height, preserve the original aspect ratio, preview the result and download your resized image with SmartToolsHub.">
+<meta name="theme-color" content="#101a35">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ranasalman3214.github.io/smarttoolshub/image-resizer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolsHub">
+<meta property="og:title" content="Free Image Resizer Online – Resize Images | SmartToolsHub">
+<meta property="og:description" content="Resize an image to fit custom maximum dimensions while keeping its proportions. Preview and download the result for free.">
+<meta property="og:url" content="https://ranasalman3214.github.io/smarttoolshub/image-resizer.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Image Resizer | SmartToolsHub">
+<meta name="twitter:description" content="Resize images to custom dimensions and download them for free.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub Image Resizer","url":"https://ranasalman3214.github.io/smarttoolshub/image-resizer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"A free browser-based image resizer that fits images inside custom maximum dimensions while preserving aspect ratio."}
+</script>
+<title>Free Image Resizer Online – Resize Images | SmartToolsHub</title>
+<style>
+:root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px 22px}nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:850;font-size:21px;letter-spacing:-.6px;color:#fff;text-decoration:none}.logo span{color:#7ee2d4}nav a:not(.logo){color:#dce5ff;text-decoration:none;font-size:14px}
+main{max-width:1000px;margin:42px auto;padding:0 22px 55px}.intro{text-align:center;margin:0 auto 28px;max-width:760px}.eyebrow{color:#5556cf;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0}.intro p{color:var(--muted);margin:12px auto}
+.workspace,.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+label{display:block;font-weight:750;margin:14px 0 8px}input[type=file],input[type=number]{width:100%;border:1px solid #dce2ee;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:#fff;outline-color:var(--brand)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.note{font-size:13px;color:var(--muted);margin:10px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button,.download{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.primary{background:var(--brand);color:#fff}.secondary{background:#edf0f7;color:#26334f}
+.status{min-height:24px;color:var(--muted);font-size:13px;margin:8px 0 0}.preview{margin-top:18px;padding:16px;background:#f3f6fb;border:1px solid var(--line);border-radius:12px;text-align:center}.preview img{display:none;max-width:100%;max-height:420px;object-fit:contain}.details{color:var(--muted);font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.info{margin-top:24px}.info h2{font-size:22px;margin:0 0 8px}.info h3{font-size:17px;margin:20px 0 5px}.info p,.info li{color:#59657d}.info a{color:#4849c6}
+footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}footer a{color:#8ee5d8}
+@media(max-width:600px){main{margin-top:28px}.workspace,.info{padding:16px}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a class="logo" href="index.html">SmartTools<span>Hub</span></a><div><a href="index.html#tools">All tools</a></div></nav></header>
+<main>
+<section class="intro"><div class="eyebrow">Free image tool</div><h1>Image Resizer</h1><p>Resize an image to fit your preferred maximum width and height. The original proportions are preserved, so your image will not be stretched.</p></section>
+<section class="workspace" aria-label="Image resizer">
+<label for="file">Choose an image</label><input id="file" type="file" accept="image/*">
+<div class="fields">
+<div><label for="maxWidth">Maximum width (pixels)</label><input id="maxWidth" type="number" min="1" max="10000" step="1" placeholder="e.g. 1200"></div>
+<div><label for="maxHeight">Maximum height (pixels)</label><input id="maxHeight" type="number" min="1" max="10000" step="1" placeholder="e.g. 800"></div>
+</div>
+<p class="note">Enter at least one dimension. If both are entered, the image fits inside the box without changing its aspect ratio. Images are processed locally in your browser.</p>
+<div class="actions"><button class="primary" id="resize" type="button">Resize image</button><button class="secondary" id="clear" type="button">Clear</button></div>
+<div class="preview"><img id="preview" alt="Preview of resized image"><div id="placeholder">Your resized image preview will appear here.</div><div class="details" id="details"></div><div class="actions" style="justify-content:center"><a class="download primary" id="download" hidden>Download resized image</a></div></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+<section class="info">
+<h2>How to resize an image</h2><ol><li>Select an image from your device.</li><li>Enter a maximum width, height or both in pixels.</li><li>Select Resize image to create a proportional preview.</li><li>Choose Download resized image to save the new file.</li></ol>
+<h3>Does resizing stretch the image?</h3><p>No. This tool keeps the original aspect ratio. When you provide both maximum dimensions, the image is scaled to fit inside those limits without stretching or cropping.</p>
+<h3>Are my images uploaded?</h3><p>No. Image processing takes place in your browser. The selected image is not sent to a server by this tool.</p>
+<p>Explore more free tools on the <a href="index.html">SmartToolsHub homepage</a>.</p>
+</section>
+</main>
+<footer><strong>SmartToolsHub</strong><p>Free online tools for everyday work.</p><p><a href="index.html">All tools</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a></p></footer>
+<script>
+const $=id=>document.getElementById(id);
+let resizedUrl='';
+function resetPreview(){
+ if(resizedUrl){URL.revokeObjectURL(resizedUrl);resizedUrl='';}
+ $('preview').removeAttribute('src');$('preview').style.display='none';
+ $('placeholder').style.display='block';$('details').textContent='';
+ $('download').hidden=true;$('download').removeAttribute('href');
+}
+function resizeImage(){
+ const file=$('file').files[0];
+ if(!file){$('status').textContent='Please select an image first.';return;}
+ if(!file.type.startsWith('image/')){$('status').textContent='Please choose a valid image file.';return;}
+ const wText=$('maxWidth').value.trim(),hText=$('maxHeight').value.trim();
+ const maxW=wText?Number(wText):Infinity,maxH=hText?Number(hText):Infinity;
+ if(maxW===Infinity&&maxH===Infinity){$('status').textContent='Enter a maximum width or height before resizing.';return;}
+ if((wText&&(!Number.isInteger(maxW)||maxW<1||maxW>10000))||(hText&&(!Number.isInteger(maxH)||maxH<1||maxH>10000))){$('status').textContent='Enter whole-number dimensions between 1 and 10,000 pixels.';return;}
+ const reader=new FileReader();
+ reader.onerror=()=>$('status').textContent='Could not read this image. Please try another file.';
+ reader.onload=()=>{
+  const img=new Image();
+  img.onerror=()=>$('status').textContent='This image format could not be opened by your browser.';
+  img.onload=()=>{
+   const scale=Math.min(1,maxW/img.naturalWidth,maxH/img.naturalHeight);
+   const width=Math.max(1,Math.round(img.naturalWidth*scale));
+   const height=Math.max(1,Math.round(img.naturalHeight*scale));
+   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+   const ctx=canvas.getContext('2d');
+   if(!ctx){$('status').textContent='Image processing is not supported in this browser.';return;}
+   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.drawImage(img,0,0,width,height);
+   canvas.toBlob(blob=>{
+    if(!blob){$('status').textContent='Could not create the resized image. Try another image.';return;}
+    resetPreview();resizedUrl=URL.createObjectURL(blob);
+    $('preview').src=resizedUrl;$('preview').style.display='inline-block';$('placeholder').style.display='none';
+    $('details').textContent='Original: '+img.naturalWidth+' × '+img.naturalHeight+' px ('+(file.size/1024).toFixed(1)+' KB) · Resized: '+width+' × '+height+' px ('+(blob.size/1024).toFixed(1)+' KB)';
+    $('download').href=resizedUrl;$('download').download='smarttoolshub-resized-image.png';$('download').hidden=false;
+    $('status').textContent='Image resized successfully. Your original image has not been changed.';
+   },'image/png');
+  };
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+$('resize').addEventListener('click',resizeImage);
+$('clear').addEventListener('click',()=>{
+ $('file').value='';$('maxWidth').value='';$('maxHeight').value='';resetPreview();
+ $('status').textContent='Image and dimensions cleared.';
+});
+$('file').addEventListener('change',()=>{resetPreview();$('status').textContent='Image selected. Enter dimensions and choose Resize image.';});
+</script>
+</body>
+</html>
