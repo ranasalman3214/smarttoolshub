@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Format, validate and minify JSON online for free. Paste JSON to check syntax, create readable formatted output or minify it in your browser with SmartToolsHub.">
+<meta name="theme-color" content="#101a35">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ranasalman3214.github.io/smarttoolshub/json-formatter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolsHub">
+<meta property="og:title" content="Free JSON Formatter & Validator Online | SmartToolsHub">
+<meta property="og:description" content="Format, validate and minify JSON data in your browser for free.">
+<meta property="og:url" content="https://ranasalman3214.github.io/smarttoolshub/json-formatter.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free JSON Formatter & Validator | SmartToolsHub">
+<meta name="twitter:description" content="Format, validate and minify JSON data online in your browser.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub JSON Formatter","url":"https://ranasalman3214.github.io/smarttoolshub/json-formatter.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"A free browser-based JSON formatter, validator and minifier."}
+</script>
+<title>Free JSON Formatter & Validator Online | SmartToolsHub</title>
+<style>
+:root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px 22px}nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:850;font-size:21px;letter-spacing:-.6px;color:#fff;text-decoration:none}.logo span{color:#7ee2d4}nav a:not(.logo){color:#dce5ff;text-decoration:none;font-size:14px}
+main{max-width:1000px;margin:42px auto;padding:0 22px 55px}.intro{text-align:center;margin:0 auto 28px;max-width:760px}.eyebrow{color:#5556cf;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0}.intro p{color:var(--muted);margin:12px auto}
+.workspace,.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+label{display:block;font-weight:750;margin:0 0 8px}.editor{width:100%;min-height:230px;resize:vertical;border:1px solid #dce2ee;border-radius:10px;padding:14px;background:#fbfcff;color:var(--ink);font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:#fff}.secondary{background:#edf0f7;color:#26334f}
+.status{min-height:25px;font-size:13px;margin:8px 0;color:var(--muted)}.status.success{color:#16804b}.status.error{color:#b42318}
+.output{min-height:170px;max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;background:#f7f8fc;padding:14px;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.info{margin-top:24px}.info h2{font-size:22px;margin:0 0 8px}.info h3{font-size:17px;margin:20px 0 5px}.info p,.info li{color:#59657d}.info a{color:#4849c6}
+footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}footer a{color:#8ee5d8}
+@media(max-width:600px){main{margin-top:28px}.workspace,.info{padding:16px}.editor{min-height:190px}.actions button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a class="logo" href="index.html">SmartTools<span>Hub</span></a><div><a href="index.html#tools">All tools</a></div></nav></header>
+<main>
+<section class="intro"><div class="eyebrow">Free developer tool</div><h1>JSON Formatter &amp; Validator</h1><p>Format JSON into a readable structure, validate its syntax, or minify it into a compact string. Everything runs locally in your browser.</p></section>
+<section class="workspace" aria-label="JSON formatter">
+<label for="jsonInput">JSON input</label>
+<textarea class="editor" id="jsonInput" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='Paste your JSON here, for example: { "name": "SmartToolsHub" }'></textarea>
+<div class="actions">
+<button class="primary" id="formatBtn" type="button">Format &amp; validate</button>
+<button class="secondary" id="minifyBtn" type="button">Minify JSON</button>
+<button class="secondary" id="sampleBtn" type="button">Load sample</button>
+<button class="secondary" id="clearBtn" type="button">Clear</button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite">Paste JSON above, then choose an action.</p>
+<label for="jsonOutput">Output</label>
+<pre class="output" id="jsonOutput" tabindex="0">Your formatted or minified JSON will appear here.</pre>
+<div class="actions"><button class="primary" id="copyBtn" type="button">Copy output</button></div>
+</section>
+<section class="info">
+<h2>How to use the JSON formatter</h2>
+<ol><li>Paste or type your JSON in the input area.</li><li>Select Format &amp; validate to check the syntax and indent the data.</li><li>Select Minify JSON to remove unnecessary whitespace.</li><li>Copy output to use the result in your project or application.</li></ol>
+<h3>What is JSON?</h3><p>JSON (JavaScript Object Notation) is a lightweight text format commonly used to store and exchange structured data between applications and services.</p>
+<h3>Does this tool upload my data?</h3><p>No. Formatting and validation are performed in your browser using built-in JavaScript functions. The input is not sent to SmartToolsHub.</p>
+<p>Explore more free tools on the <a href="index.html">SmartToolsHub homepage</a>.</p>
+</section>
+</main>
+<footer><strong>SmartToolsHub</strong><p>Free online tools for everyday work.</p><p><a href="index.html">All tools</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a></p></footer>
+<script>
+const $=id=>document.getElementById(id);
+let outputText='';
+const sample={name:"SmartToolsHub",tools:["Word Counter","JSON Formatter","Password Generator"],active:true,details:{website:"https://ranasalman3214.github.io/smarttoolshub/",version:1}};
+function showStatus(message,type=""){const el=$("status");el.textContent=message;el.className="status"+(type?" "+type:"");}
+function parseInput(){const raw=$("jsonInput").value;if(!raw.trim()){showStatus("Please paste JSON into the input area.","error");return null;}try{return JSON.parse(raw);}catch(error){showStatus("Invalid JSON: "+error.message,"error");return null;}}
+function showOutput(value,message){outputText=value;$("jsonOutput").textContent=value;showStatus(message,"success");}
+function formatJSON(){const value=parseInput();if(value===null&&$("jsonInput").value.trim()!=="null")return;try{showOutput(JSON.stringify(value,null,2),"Valid JSON — formatted successfully.");}catch(error){showStatus("Could not format this JSON: "+error.message,"error");}}
+function minifyJSON(){const value=parseInput();if(value===null&&$("jsonInput").value.trim()!=="null")return;try{showOutput(JSON.stringify(value),"Valid JSON — minified successfully.");}catch(error){showStatus("Could not minify this JSON: "+error.message,"error");}}
+async function copyOutput(){if(!outputText){showStatus("There is no output to copy yet.","error");return;}try{await navigator.clipboard.writeText(outputText);showStatus("Output copied to clipboard.","success");}catch(error){showStatus("Clipboard access is unavailable. Select the output and copy it manually.","error");}}
+$("formatBtn").addEventListener("click",formatJSON);
+$("minifyBtn").addEventListener("click",minifyJSON);
+$("copyBtn").addEventListener("click",copyOutput);
+$("sampleBtn").addEventListener("click",()=>{$("jsonInput").value=JSON.stringify(sample,null,2);formatJSON();});
+$("clearBtn").addEventListener("click",()=>{$("jsonInput").value="";$("jsonOutput").textContent="Your formatted or minified JSON will appear here." ;outputText="";showStatus("Input and output cleared.");$("jsonInput").focus();});
+</script>
+</body>
+</html>
