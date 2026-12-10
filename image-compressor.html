@@ -90,9 +90,10 @@ function compressImage(){
     resetPreview();compressedUrl=URL.createObjectURL(blob);
     $('preview').src=compressedUrl;$('preview').style.display='inline-block';$('placeholder').style.display='none';
     const saved=file.size?((1-blob.size/file.size)*100):0;
-    const comparison=saved>=0? saved.toFixed(1)+'% smaller':Math.abs(saved).toFixed(1)+'% larger';
+    const comparison=saved>=0?saved.toFixed(1)+'% smaller':Math.abs(saved).toFixed(1)+'% larger';
+    const actualType=blob.type||type;
     $('details').textContent='Original: '+(file.size/1024).toFixed(1)+' KB · Compressed: '+(blob.size/1024).toFixed(1)+' KB · '+comparison+' · '+img.naturalWidth+' × '+img.naturalHeight+' px';
-    const ext=type==='image/webp'?'webp':'jpg';
+    const ext=actualType==='image/webp'?'webp':actualType==='image/jpeg'?'jpg':'png';
     $('download').href=compressedUrl;$('download').download='smarttoolshub-compressed-image.'+ext;$('download').hidden=false;
     $('status').textContent='Compression complete. Review the size comparison and download your image.';
    },type,quality);
