@@ -107,6 +107,20 @@ const tools = [
 ];
 let activeCategory = 'All';
 const categories = ['All', ...new Set(tools.map(t => t.cat))];
+const detailPages = {
+  word:'word-counter.html',
+  case:'case-converter.html',
+  remove:'remove-extra-spaces.html',
+  percent:'percentage-calculator.html',
+  age:'age-calculator.html',
+  bmi:'bmi-calculator.html',
+  password:'password-generator.html',
+  json:'json-formatter.html',
+  image:'image-compressor.html',
+  resize:'image-resizer.html',
+  meta:'meta-description-generator.html',
+  bio:'bio-generator.html'
+};
 const byId = id => document.getElementById(id);
 const val = id => byId(id)?.value ?? '';
 const output = message => { const el=byId('out'); if(el) el.textContent=message; };
@@ -117,7 +131,7 @@ function renderFilters(){
 function render(){
   const query=val('search').trim().toLowerCase();
   const matches=tools.filter(t=>(activeCategory==='All'||t.cat===activeCategory) && `${t.name} ${t.desc} ${t.cat}`.toLowerCase().includes(query));
-  byId('grid').innerHTML=matches.map(t=>`<article class="tool"><div class="tool-icon" aria-hidden="true">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><button type="button" data-open-tool="${t.id}">Open tool →</button>${t.id==='word'?'<a class="learn-more" href="word-counter.html">Learn more</a>':t.id==='case'?'<a class="learn-more" href="case-converter.html">Learn more</a>':t.id==='remove'?'<a class="learn-more" href="remove-extra-spaces.html">Learn more</a>':t.id==='percent'?'<a class="learn-more" href="percentage-calculator.html">Learn more</a>':t.id==='age'?'<a class="learn-more" href="age-calculator.html">Learn more</a>':t.id==='bmi'?'<a class="learn-more" href="bmi-calculator.html">Learn more</a>':t.id==='password'?'<a class="learn-more" href="password-generator.html">Learn more</a>':t.id==='json'?'<a class="learn-more" href="json-formatter.html">Learn more</a>':t.id==='image'?'<a class="learn-more" href="image-compressor.html">Learn more</a>':t.id==='resize'?'<a class="learn-more" href="image-resizer.html">Learn more</a>':t.id==='meta'?'<a class="learn-more" href="meta-description-generator.html">Learn more</a>':t.id==='bio'?'<a class="learn-more" href="bio-generator.html">Learn more</a>':''}</article>`).join('');
+  byId('grid').innerHTML=matches.map(t=>`<article class="tool"><div class="tool-icon" aria-hidden="true">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><button type="button" data-open-tool="${t.id}">Open tool →</button>${detailPages[t.id]?'<a class="learn-more" href="'+detailPages[t.id]+'">Explore '+t.name+'</a>':''}</article>`).join('');
   byId('empty').style.display=matches.length?'none':'block';
 }
 function filterTools(){ activeCategory='All'; renderFilters(); render(); byId('tools').scrollIntoView({behavior:'smooth',block:'start'}); }
